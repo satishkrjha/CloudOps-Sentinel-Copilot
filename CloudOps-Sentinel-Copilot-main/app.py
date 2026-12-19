@@ -13,11 +13,13 @@ from src.ingestion import ingest_file, namespace, SUPPORTED
 from src.db import init_db, save_audit, latest_audits
 from dotenv import load_dotenv
 
+from src.config import get_settings
+
 load_dotenv()  # Load environment variables from .env file
 
 ROOT = Path(__file__).resolve().parent
-UPLOADS = ROOT / "uploads"
-UPLOADS.mkdir(exist_ok=True)
+UPLOADS = get_settings().uploads_dir
+UPLOADS.mkdir(parents=True, exist_ok=True)
 
 
 app = FastAPI(

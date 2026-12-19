@@ -309,7 +309,7 @@ def build_graph():
     g.add_edge("no_answer", "commit_memory")
     g.add_edge("commit_memory", END)
 
-    db_path = Path(__file__).resolve().parents[1] / "data" / "langgraph_memory.sqlite"
+    db_path = get_settings().langgraph_database_file
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path), check_same_thread=False)
     checkpointer = SqliteSaver(conn)
